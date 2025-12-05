@@ -1,0 +1,28 @@
+server:
+  port: 8085
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: Auth-Service
+  datasource:
+    url: jdbc:mysql://localhost:3306/video_calling_app_security?createDatabaseIfNotExist=true
+    username: root
+    password: sahil@sahil
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        formate-sql: true
+
+
+app:
+  jwt:
+    private-key: /keys/private_key.pem
+    public-key: /keys/public_key.pem
+    access-token-ms: 900000
+    refresh-token-ms: 1209600000
+    issuer: test-auth-service
